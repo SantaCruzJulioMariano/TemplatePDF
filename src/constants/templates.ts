@@ -36,8 +36,25 @@ export const ENCUESTA: BillboardItem[] = [
   { type: 'check', id: 'recomienda', label: 'Lo recomendaría', subtitle: 'Marcá si recomendarías el servicio' },
 ];
 
+export const TTRPG: BillboardItem[] = [
+  {
+    type: 'input', id: 'nombre', subtitle: 'Nombre del Personaje'
+  },
+  { type: 'input', id: 'fuerza', subtitle: 'FUE', placeholder: '10', keyboardType: 'numeric' },
+  { type: 'input', id: 'destreza', subtitle: 'DES', placeholder: '10', keyboardType: 'numeric' },
+  { type: 'input', id: 'carisma', subtitle: 'CAR', placeholder: '10', keyboardType: 'numeric' },
+  { type: 'input', id: 'inteligencia', subtitle: 'INT', placeholder: '10', keyboardType: 'numeric' },
+  {
+    type: 'choice', id: 'clase', title: 'Clase', options: [
+      { id: 'guerrero', label: 'Guerrero' }, { id: 'picaro', label: 'Pícaro' }, { id: 'mago', label: 'Mago' },
+    ],
+  },
+  { type: 'check', id: 'inspiracion', label: 'Inspiración bárdica', subtitle: '' },
+];
+
 export const TEMPLATES: Template[] = [
   { id: 'inscripcion', label: 'Inscripción', title: 'Inscripción', items: INSCRIPCION },
   { id: 'contacto', label: 'Contacto', title: 'Contacto', items: CONTACTO },
   { id: 'encuesta', label: 'Encuesta de satisfacción', title: 'Encuesta', items: ENCUESTA },
+  { id: 'ttrpg', label: 'Hoja de personaje de TTRPG', title: 'Hoja de Personaje', items: TTRPG },
 ];
