@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import MultipleChoice from '../components/MultipleChoice';
 import { colors } from '../components/theme';
 import { TEMPLATES } from '../constants/templates';
@@ -16,7 +16,6 @@ export default function TemplatePage() {
   };
 
   return (
-    <SafeAreaView style={styles.screen}>
       <View style={styles.card}>
         <MultipleChoice
           title="¿Qué formulario querés completar?"
@@ -34,7 +33,6 @@ export default function TemplatePage() {
           <Text style={styles.buttonText}>Continuar</Text>
         </Pressable>
       </View>
-    </SafeAreaView>
   );
 }
 

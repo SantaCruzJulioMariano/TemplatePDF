@@ -1,7 +1,8 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, SafeAreaView, StyleSheet, Text } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Billboard, { BillboardValues } from '../components/Billboard';
+import ExportPdfButton from '../components/ExportPdfButton';
 import { colors } from '../components/theme';
 import { TEMPLATES } from '../constants/templates';
 
@@ -16,7 +17,6 @@ export default function Index() {
   if (!selected) return <Redirect href="/template_page" />;
 
   return (
-    <SafeAreaView style={styles.screen}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Pressable 
         style={styles.button}
@@ -29,8 +29,10 @@ export default function Index() {
           values={values}
           onChange={(id, value) => setValues((prev) => ({ ...prev, [id]: value }))}
         />
+        <View style={styles.footer}>
+          <ExportPdfButton title={selected.title} items={selected.items} values={values} />
+        </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
   );
 }
 
@@ -38,5 +40,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   flex: { flex: 1 },
   button: { backgroundColor: colors.background, borderRadius: 8, paddingVertical: 30, alignItems: 'center' },
+  footer: { paddingHorizontal: 16, paddingBottom: 16 },
 });
 
