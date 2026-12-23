@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import MultipleChoice from '../components/MultipleChoice';
 import { colors } from '../components/theme';
 import { TEMPLATES } from '../constants/templates';
