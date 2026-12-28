@@ -7,6 +7,9 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// #D7C1ED #D88C9A #FFD8CB #D3D3D3 #FFFFFF
+// #9EB2A4 #BBBFB4 #F5E4DE #F1EEED #262626
+
 export const Colors = {
   light: {
     text: '#000000',
