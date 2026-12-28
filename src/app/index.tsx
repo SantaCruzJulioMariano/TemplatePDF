@@ -4,35 +4,39 @@ import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } fro
 import Billboard, { BillboardValues } from '../components/Billboard';
 import ExportPdfButton from '../components/ExportPdfButton';
 import { colors } from '../components/theme';
-import { TEMPLATES } from '../constants/templates';
+import { useTemplates } from '../utils/useTemplates';
 
 export default function Index() {
   const router = useRouter();
   const { template } = useLocalSearchParams<{ template?: string }>();
+  const { templates, loading } = useTemplates();
   const [values, setValues] = useState<BillboardValues>({});
 
-  const selected = TEMPLATES.find((t) => t.id === template);
+  // Espera a cargar las plantillas guardadas antes de decidir si redirigir
+  if (loading) return null;
+
+  const selected = templates.find((t) => t.id === template);
 
   // Sin valor elegido (o inválido), se vuelve a la selección
   if (!selected) return <Redirect href="/template_page" />;
 
   return (
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <Pressable 
+    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <Pressable
         style={styles.button}
-          onPress={() => {router.push('/')}}>
-            <Text>Return</Text>
-          </Pressable>
-        <Billboard
-          title={selected.title}
-          items={selected.items}
-          values={values}
-          onChange={(id, value) => setValues((prev) => ({ ...prev, [id]: value }))}
-        />
-        <View style={styles.footer}>
-          <ExportPdfButton title={selected.title} items={selected.items} values={values} />
-        </View>
-      </KeyboardAvoidingView>
+        onPress={() => { router.push('/') }}>
+        <Text>Return</Text>
+      </Pressable>
+      <Billboard
+        title={selected.title}
+        items={selected.items}
+        values={values}
+        onChange={(id, value) => setValues((prev) => ({ ...prev, [id]: value }))}
+      />
+      <View style={styles.footer}>
+        <ExportPdfButton title={selected.title} items={selected.items} values={values} />
+      </View>
+    </KeyboardAvoidingView>
   );
 }
 

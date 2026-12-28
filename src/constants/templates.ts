@@ -5,6 +5,8 @@ export type Template = {
   label: string;
   title: string;
   items: BillboardItem[];
+  /** true si la creó el usuario (se guarda en el dispositivo y se puede eliminar) */
+  custom?: boolean;
 };
 
 export const INSCRIPCION: BillboardItem[] = [
